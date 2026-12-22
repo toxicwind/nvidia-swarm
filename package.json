@@ -1,0 +1,40 @@
+{
+  "name": "@pens/nvidia-swarm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "nvidia-swarm — consolidated Bun-only NIM swarm: central rate-limit/cache hub (nim-queue :25189), classification layer (nvidia-nim), Zod validation middleware (:25191), Kimi sidecar (:25163), model roster sweep, and key inventory test.",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.4.6",
+    "node": ">=20"
+  },
+  "packageManager": "bun@1.4.6",
+  "scripts": {
+    "dev": "bun --hot run bin/nim-queue.ts",
+    "serve": "bun bin/serve.sh",
+    "queue": "bun bin/nim-queue.ts",
+    "validate": "bun bin/nim-validation-middleware.ts",
+    "sidecar": "bun src/nim-kimi-sidecar.ts",
+    "sweep": "bash bin/nim-sweep-all.sh",
+    "keys": "bash bin/nim-key-test.sh",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "fmt": "biome format . --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "*",
+    "@types/bun": "^1.4.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "bin": {
+    "nim-queue": "bin/nim-queue.ts",
+    "nim-validate": "bin/nim-validation-middleware.ts",
+    "nim-sweep": "bin/nim-sweep-all.sh",
+    "nim-keys": "bin/nim-key-test.sh"
+  }
+}

@@ -1,0 +1,19 @@
+[env]
+NIM_QUEUE_PORT = "25189"
+NIM_VALIDATION_PORT = "25191"
+DEBUG = "false"
+
+[tasks]
+serve = "bun bin/serve.sh"
+queue = "bun bin/nim-queue.ts"
+validate = "bun bin/nim-validation-middleware.ts"
+test = "bun test"
+test:live = "NIM_LIVE=1 bun test"
+test:coverage = "bun test --coverage"
+typecheck = "tsc --noEmit"
+lint = "bun x biome check ."
+fmt = "bun x biome format . --write"
+drift = "curl -sf http://127.0.0.1:25189/admin/drift"
+self-heal = "curl -sf -X POST http://127.0.0.1:25189/admin/self-heal"
+sweep = "bash bin/nim-sweep-all.sh"
+keys = "bash bin/nim-key-test.sh"

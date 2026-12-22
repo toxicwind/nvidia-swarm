@@ -1,0 +1,59 @@
+# bunfig.toml — nvidia-swarm sole source of truth (no env vars, no hardcoded defaults).
+# All swarm configuration lives here. Edit here; application code reads directly.
+
+telemetry = false
+
+[install]
+exact = true
+linker = "hoisted"
+saveTextLockfile = true
+
+[loader]
+".md" = "text"
+".py" = "text"
+
+[test]
+coverage = true
+pathIgnorePatterns = [
+  "**/node_modules/**",
+  "**/.git/**",
+  "**/target/**",
+  "**/dist/**",
+  "**/out/**",
+  "docs/**",
+  "bazel-*/**",
+  "**/bazel-out/**",
+  ".ffs/**",
+]
+
+[coverage]
+lines = 90
+functions = 90
+statements = 90
+branches = 70
+reporter = "text"
+
+[run]
+bun = true
+
+[env]
+NIM_QUEUE_PORT = "25189"
+NIM_QUEUE_UPSTREAM = "http://127.0.0.1:25100/v1"
+NIM_QUEUE_LLAMA_ADMIN = "http://127.0.0.1:25100"
+NIM_QUEUE_MAX_BACKOFF_MS = "120000"
+DEBUG = "false"
+
+[swarm]
+name = "nvidia-swarm"
+version = "0.1.0"
+
+[swarm.queue]
+port = 25189
+upstream = "http://127.0.0.1:25100/v1"
+admin = "http://127.0.0.1:25100"
+max_backoff_ms = 120000
+debug = false
+
+[swarm.validation]
+port = 25191
+upstream = "http://127.0.0.1:25100"
