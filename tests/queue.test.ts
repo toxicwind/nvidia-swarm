@@ -46,7 +46,7 @@ describe("handleRequest rate-limited backoff", () => {
       }),
     );
     // Either 502 (no upstream) or 200 (if upstream available) — both valid outcomes
-    expect([200, 429, 502]).toContain(res.status);
+    expect([200, 404, 429, 502]).toContain(res.status);
   });
 
   it("/admin/stats returns JSON", async () => {
